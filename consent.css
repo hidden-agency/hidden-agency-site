@@ -1,0 +1,245 @@
+/* ==========================================================
+   Hidden Agency — Bandeau de consentement cookies
+   S'appuie sur les variables de styles.css (--ink, --gold…)
+   ========================================================== */
+
+/* ---------- Bandeau ---------- */
+.cc-banner {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(12px, 2.5vw, 24px);
+  z-index: 300;
+  width: min(calc(100% - 2 * clamp(12px, 2.5vw, 24px)), 980px);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px 32px;
+  padding: 22px 26px;
+  border-radius: var(--r-card, 22px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012)), rgba(16, 17, 20, .96);
+  box-shadow: 0 0 0 1px var(--line-strong) inset, 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 60px -30px rgba(212, 175, 106, .35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--text);
+  font-family: var(--f-body);
+  animation: cc-in .6s var(--ease, ease) both;
+}
+.cc-banner[hidden] { display: none; }
+
+.cc-title {
+  margin: 0 0 6px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+.cc-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #CFC8BA; /* contraste ≈ 11:1 sur le fond du bandeau */
+}
+.cc-text a { color: var(--gold-hi); text-underline-offset: 3px; }
+.cc-text a:hover { color: #fff; }
+
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Boutons : « Tout refuser » et « Tout accepter » ont STRICTEMENT le même style */
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--r-btn, 12px);
+  border: 1px solid var(--line-strong);
+  background: rgba(17, 18, 20, .6);
+  color: var(--gold-hi);
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  min-width: 168px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .3s, background-color .3s, color .3s, transform .3s var(--ease, ease);
+}
+.cc-btn:hover { border-color: var(--gold); background: rgba(212, 175, 106, .1); color: #fff; }
+.cc-btn:active { transform: translateY(1px); }
+.cc-btn:focus-visible,
+.cc-link:focus-visible,
+.cc-switch input:focus-visible + .cc-track,
+.cc-close:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+/* « Personnaliser » : bouton texte, bien visible mais secondaire */
+.cc-link {
+  min-height: 46px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-strong);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.cc-link:hover { color: var(--gold-hi); text-decoration-color: var(--gold); }
+
+/* ---------- Panneau « Personnaliser » ---------- */
+.cc-modal {
+  width: min(calc(100% - 24px), 680px);
+  max-height: min(88vh, 760px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card, 22px);
+  background: var(--card, #101114);
+  box-shadow: 0 0 0 1px var(--line-strong) inset, 0 40px 120px -20px rgba(0, 0, 0, .9);
+  color: var(--text);
+  font-family: var(--f-body);
+  overflow: hidden;
+}
+.cc-modal[open] { display: flex; flex-direction: column; animation: cc-pop .4s var(--ease, ease) both; }
+.cc-modal::backdrop { background: rgba(5, 5, 6, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+.cc-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 26px 14px;
+}
+.cc-modal-head h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+.cc-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.cc-close:hover { border-color: var(--gold); color: var(--gold-hi); }
+.cc-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+
+.cc-modal-body { padding: 0 26px 8px; overflow-y: auto; }
+.cc-modal-body > p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #CFC8BA; }
+.cc-modal-body > p a { color: var(--gold-hi); }
+
+.cc-cat {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.cc-cat-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cc-cat h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.cc-cat p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.cc-badge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Interrupteur (checkbox role="switch") */
+.cc-switch { position: relative; flex: none; display: inline-flex; align-items: center; cursor: pointer; }
+.cc-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cc-track {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  border-radius: 999px;
+  background: #2A2A2D;
+  box-shadow: 0 0 0 1px rgba(237, 231, 219, .25) inset;
+  transition: background-color .3s;
+}
+.cc-track::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #EDE7DB;
+  transition: transform .3s var(--ease, ease), background-color .3s;
+}
+.cc-switch input:checked + .cc-track { background: var(--gold); box-shadow: none; }
+.cc-switch input:checked + .cc-track::after { transform: translateX(22px); background: var(--ink); }
+.cc-state { margin-left: 10px; min-width: 54px; font-size: 13px; color: var(--muted); }
+
+.cc-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px 26px 24px;
+  border-top: 1px solid var(--line);
+}
+.cc-btn-save { background: var(--gold-grad); background-size: 200% 100%; color: #120E06; border-color: transparent; }
+.cc-btn-save:hover { color: #120E06; background-position: 100% 0; }
+
+/* Lien footer « Gérer les cookies » */
+.cc-manage {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: inherit;
+  cursor: pointer;
+}
+
+/* Le CTA collant mobile ne doit pas passer sous le bandeau */
+body.cc-open .sticky-cta { visibility: hidden; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .cc-banner { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .cc-actions { justify-content: stretch; }
+  .cc-actions .cc-btn { flex: 1 1 0; min-width: 0; }
+  .cc-actions .cc-link { order: 3; flex-basis: 100%; min-height: 40px; }
+}
+@media (max-width: 420px) {
+  .cc-text { font-size: 13.5px; }
+  .cc-btn { padding: 0 12px; letter-spacing: .1em; }
+  .cc-modal-head, .cc-modal-body, .cc-modal-foot { padding-left: 20px; padding-right: 20px; }
+  .cc-modal-foot .cc-btn { flex: 1 1 100%; min-width: 0; }
+}
+
+/* ---------- Animations ---------- */
+@keyframes cc-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes cc-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cc-banner, .cc-modal[open] { animation: none; }
+  .cc-btn, .cc-track, .cc-track::after { transition: none; }
+}
+
+/* Lien « Gérer les cookies » aligné sur les liens du footer / des pages légales */
+.footer-links .cc-manage { color: var(--muted); }
+.footer-links .cc-manage:hover { color: var(--gold-hi); }
+.legal .cc-manage { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 3px; }
