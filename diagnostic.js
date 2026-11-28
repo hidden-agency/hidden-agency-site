@@ -264,6 +264,8 @@ function initQuiz() {
     next.textContent = 'Envoi…';
     try {
       await sendLead(payload);
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'generate_lead', lead_source: 'diagnostic', palier });
       showResult(palier);
     } catch (err) {
       console.error('[diagnostic] envoi impossible', err);
