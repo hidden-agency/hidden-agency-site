@@ -2,6 +2,44 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <!-- Google Tag Manager + Consent Mode v2 (branché sur le bandeau consent.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var c = null;
+      try { c = JSON.parse(localStorage.getItem('ha_consent')); } catch (e) {}
+      var ok = c && c.v === 1 && Date.now() - c.ts < 1000 * 60 * 60 * 24 * 182;
+      var mode = function (on) { return on ? 'granted' : 'denied'; };
+      var set = function (d) {
+        return {
+          analytics_storage: mode(d && d.analytics),
+          ad_storage: mode(d && d.marketing),
+          ad_user_data: mode(d && d.marketing),
+          ad_personalization: mode(d && d.marketing)
+        };
+      };
+      var def = set(ok ? c : null); def.wait_for_update = 500;
+      gtag('consent', 'default', def);
+      if (ok) dataLayer.push({ event: 'ha_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
+      document.addEventListener('ha:consent', function (e) {
+        gtag('consent', 'update', set(e.detail));
+        dataLayer.push({ event: 'ha_consent', consent_analytics: !!e.detail.analytics, consent_marketing: !!e.detail.marketing });
+      });
+      // RDV réservé via Calendly → événement de conversion
+      window.addEventListener('message', function (e) {
+        if (/calendly\.com$/.test(String(e.origin).replace(/^https?:\/\//, '')) && e.data && e.data.event === 'calendly.event_scheduled') {
+          dataLayer.push({ event: 'rdv_reserve' });
+        }
+      });
+    })();
+  </script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T7CS4BSD');</script>
+  <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mentions légales | Hidden Agency</title>
   <meta name="robots" content="noindex, follow">
@@ -14,6 +52,9 @@
   <link rel="stylesheet" href="consent.css?v=20261128">
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7CS4BSD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <header class="site-header is-scrolled">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="Hidden Agency, retour à l'accueil">
