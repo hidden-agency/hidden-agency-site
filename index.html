@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Mode consentement Google : tout est refusé par défaut, puis suit le choix fait dans le bandeau cookies (consent.js).
+    // Lit le même enregistrement que consent.js (clé ha_consent, version 1, valable ~6 mois).
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      function modes(c) {
+        var a = c && c.analytics ? 'granted' : 'denied';
+        var m = c && c.marketing ? 'granted' : 'denied';
+        return { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m };
+      }
+      var saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem('ha_consent'));
+        if (!saved || saved.v !== 1 || Date.now() - saved.ts > 1000 * 60 * 60 * 24 * 182) saved = null;
+      } catch (e) { saved = null; }
+      var initial = modes(saved);
+      initial.wait_for_update = 500;
+      gtag('consent', 'default', initial);
+      document.addEventListener('ha:consent', function (e) { gtag('consent', 'update', modes(e.detail)); });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T7CS4BSD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>Diagnostic de croissance digitale &amp; IA | Hidden Agency</title>
   <meta name="description" content="Être trouvé, convaincre, remplir l'agenda, sortir de l'opérationnel : le diagnostic gratuit Hidden Agency révèle à quel palier tu bloques et comment passer au suivant.">
   <link rel="canonical" href="https://hiddenagency.fr/">
