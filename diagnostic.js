@@ -97,7 +97,7 @@ const PALIERS = {
   },
   IV: {
     title: 'Sortir de l\'opérationnel',
-    text: 'La machine tourne, mais elle repose sur toi. Place à l\'automatisation et aux agents IA.',
+    text: 'La machine tourne, mais elle repose sur toi. On optimise tes process pour que le répétitif tourne sans toi.',
     cost: 'Chaque heure passée sur un devis, une relance ou un message, c\'est une heure que tu ne passes ni avec tes clients, ni avec tes proches.',
     call: ['Les tâches qui te prennent le plus de temps', 'Ce qui peut tourner sans toi dès ce mois-ci', 'Par quoi commencer pour récupérer tes soirées'],
   },
