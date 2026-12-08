@@ -379,6 +379,16 @@ function loadCalendly() {
 window.addEventListener('message', (event) => {
   if (event.origin !== 'https://calendly.com') return;
   if (!event.data || event.data.event !== 'calendly.event_scheduled') return;
+  // Puis on emmène le visiteur sur la page « Ton appel est réservé » (confirmation.html),
+  // une fois GTM prévenu (ou après 2,5 s au plus si GTM est bloqué).
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('ha_rdv_ok', '1'); } catch (e) {}
+    window.location.href = 'confirmation.html';
+  };
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'rdv_pris', lead_source: 'calendly' });
+  window.dataLayer.push({ event: 'rdv_pris', lead_source: 'calendly', eventCallback: go, eventTimeout: 2000 });
+  setTimeout(go, 2500);
 });

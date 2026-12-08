@@ -31,7 +31,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Paiement confirmé | Hidden Agency</title>
+  <title>Appel réservé | Hidden Agency</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,13 +65,13 @@
       <div class="hero-light" aria-hidden="true"><span class="hero-light-top"></span><span class="hero-light-rim"></span></div>
       <div class="container thanks-inner">
         <span class="thanks-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <p class="eyebrow"><span class="star" aria-hidden="true"></span>Paiement confirmé</p>
-        <h1 class="thanks-title">Bienvenue chez <em class="gold-text">Hidden Agency.</em></h1>
-        <p class="lead">Merci pour ta confiance. Ton paiement est bien enregistré, on passe à l'action.</p>
+        <p class="eyebrow"><span class="star" aria-hidden="true"></span>Rendez-vous confirmé</p>
+        <h1 class="thanks-title">Ton appel est <em class="gold-text">réservé.</em></h1>
+        <p class="lead">Merci. Ton appel découverte de 30 minutes en visio est bien enregistré.</p>
         <ol class="thanks-steps">
-          <li>Tu reçois ton reçu de paiement par email.</li>
-          <li>On te contacte pour lancer ton projet : objectifs, accès, planning.</li>
-          <li>On optimise palier par palier, et tu suis chaque avancée.</li>
+          <li>Tu reçois la confirmation par email, avec la date et l'heure de l'appel.</li>
+          <li>Avant l'appel, on regarde ton site et tes réseaux.</li>
+          <li>Pendant 30 minutes, on te montre ce qui bloque et ce qu'on optimise en premier.</li>
         </ol>
         <p class="meta">Une question ? Écris-nous à <a href="mailto:contact@myhiddenagency.com">contact@myhiddenagency.com</a></p>
         <a class="btn btn-ghost" href="./">Retour au site</a>
@@ -92,24 +92,15 @@
   </footer>
 
   <script>
-    // Achat (Purchase) : envoyé une seule fois par paiement.
-    // La plateforme de paiement doit rediriger ici, par exemple :
-    //   https://hiddenagency.fr/confirmation.html?id=REF_PAIEMENT&value=1500&currency=EUR&offre=Palier%20II
-    // Aucune donnée personnelle n'est transmise.
+    // Confirmation de RDV (à relier à « Purchase » dans GTM).
+    // Envoyé seulement quand le visiteur arrive juste après une réservation Calendly
+    // (repère posé par diagnostic.js), une seule fois : ni visite directe, ni rechargement.
     (function () {
-      var p = new URLSearchParams(location.search);
-      var id = p.get('id') || p.get('transaction_id') || p.get('tx') || p.get('payment_id') || '';
-      var value = parseFloat((p.get('value') || p.get('amount') || '').replace(',', '.'));
-      var currency = (p.get('currency') || 'EUR').toUpperCase().slice(0, 3);
-      var offre = (p.get('offre') || 'Accompagnement Hidden Agency').slice(0, 80);
-      var key = 'ha_purchase_' + (id || location.search || 'sans-ref');
-      try { if (localStorage.getItem(key)) return; localStorage.setItem(key, String(Date.now())); } catch (e) {}
-      var ecommerce = { currency: currency, items: [{ item_name: offre, quantity: 1 }] };
-      if (id) ecommerce.transaction_id = id;
-      if (!isNaN(value)) { ecommerce.value = value; ecommerce.items[0].price = value; }
+      var ok = false;
+      try { ok = sessionStorage.getItem('ha_rdv_ok') === '1'; sessionStorage.removeItem('ha_rdv_ok'); } catch (e) {}
+      if (!ok) return;
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ ecommerce: null });
-      window.dataLayer.push({ event: 'purchase', ecommerce: ecommerce });
+      window.dataLayer.push({ event: 'confirmation_rdv', lead_source: 'calendly' });
     })();
   </script>
   <script src="consent.js?v=20261128" defer></script>
