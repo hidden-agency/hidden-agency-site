@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Mode consentement Google : tout est refusé par défaut, puis suit le choix fait dans le bandeau cookies (consent.js).
+    // Lit le même enregistrement que consent.js (clé ha_consent, version 1, valable ~6 mois).
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      function modes(c) {
+        var a = c && c.analytics ? 'granted' : 'denied';
+        var m = c && c.marketing ? 'granted' : 'denied';
+        return { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m };
+      }
+      var saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem('ha_consent'));
+        if (!saved || saved.v !== 1 || Date.now() - saved.ts > 1000 * 60 * 60 * 24 * 182) saved = null;
+      } catch (e) { saved = null; }
+      var initial = modes(saved);
+      initial.wait_for_update = 500;
+      gtag('consent', 'default', initial);
+      document.addEventListener('ha:consent', function (e) { gtag('consent', 'update', modes(e.detail)); });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T7CS4BSD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>Paiement confirmé | Hidden Agency</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261108">
+  <link rel="stylesheet" href="consent.css?v=20261128">
+  <style>
+    .thanks { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 130px 0 90px; overflow: hidden; isolation: isolate; background: radial-gradient(70% 55% at 50% 0%, rgba(20, 32, 58, .55), transparent 70%), var(--ink); }
+    .thanks-inner { display: grid; justify-items: center; gap: 22px; max-width: 640px; text-align: center; }
+    .thanks-seal { position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #F1D9A0, #D4AF6A 55%, #8C6B2E); box-shadow: 0 0 0 8px rgba(212, 175, 106, .1), 0 0 60px -6px rgba(212, 175, 106, .7); }
+    .thanks-seal svg { width: 38px; height: 38px; fill: none; stroke: #120E06; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .thanks-title { font-family: var(--f-display); font-weight: 500; font-size: clamp(32px, 5vw, 58px); line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
+    .thanks-steps { list-style: none; counter-reset: s; display: grid; gap: 10px; width: 100%; margin: 12px 0 6px; padding: 0; text-align: left; }
+    .thanks-steps li { counter-increment: s; position: relative; padding: 18px 22px 18px 62px; border-radius: var(--r-card); background: var(--card); box-shadow: var(--card-ring); color: var(--text); }
+    .thanks-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 22px; top: 19px; font-family: var(--f-display); font-size: 13px; letter-spacing: .1em; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Hidden Agency, retour à l'accueil">
+        <img class="brand-mark" src="assets/logo-mark.webp" width="44" height="44" alt="" aria-hidden="true">
+        <span class="brand-name">Hidden Agency</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="thanks">
+      <div class="hero-light" aria-hidden="true"><span class="hero-light-top"></span><span class="hero-light-rim"></span></div>
+      <div class="container thanks-inner">
+        <span class="thanks-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <p class="eyebrow"><span class="star" aria-hidden="true"></span>Paiement confirmé</p>
+        <h1 class="thanks-title">Bienvenue chez <em class="gold-text">Hidden Agency.</em></h1>
+        <p class="lead">Merci pour ta confiance. Ton paiement est bien enregistré, on passe à l'action.</p>
+        <ol class="thanks-steps">
+          <li>Tu reçois ton reçu de paiement par email.</li>
+          <li>On te contacte pour lancer ton projet : objectifs, accès, planning.</li>
+          <li>On optimise palier par palier, et tu suis chaque avancée.</li>
+        </ol>
+        <p class="meta">Une question ? Écris-nous à <a href="mailto:contact@myhiddenagency.com">contact@myhiddenagency.com</a></p>
+        <a class="btn btn-ghost" href="./">Retour au site</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Hidden Agency</span>
+      <span class="footer-sub">Optimisation &amp; croissance</span>
+      <nav class="footer-links" aria-label="Liens légaux">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <button type="button" class="cc-manage" data-cc-open aria-haspopup="dialog">Gérer les cookies</button>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Achat (Purchase) : envoyé une seule fois par paiement.
+    // La plateforme de paiement doit rediriger ici, par exemple :
+    //   https://hiddenagency.fr/confirmation.html?id=REF_PAIEMENT&value=1500&currency=EUR&offre=Palier%20II
+    // Aucune donnée personnelle n'est transmise.
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var id = p.get('id') || p.get('transaction_id') || p.get('tx') || p.get('payment_id') || '';
+      var value = parseFloat((p.get('value') || p.get('amount') || '').replace(',', '.'));
+      var currency = (p.get('currency') || 'EUR').toUpperCase().slice(0, 3);
+      var offre = (p.get('offre') || 'Accompagnement Hidden Agency').slice(0, 80);
+      var key = 'ha_purchase_' + (id || location.search || 'sans-ref');
+      try { if (localStorage.getItem(key)) return; localStorage.setItem(key, String(Date.now())); } catch (e) {}
+      var ecommerce = { currency: currency, items: [{ item_name: offre, quantity: 1 }] };
+      if (id) ecommerce.transaction_id = id;
+      if (!isNaN(value)) { ecommerce.value = value; ecommerce.items[0].price = value; }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ ecommerce: null });
+      window.dataLayer.push({ event: 'purchase', ecommerce: ecommerce });
+    })();
+  </script>
+  <script src="consent.js?v=20261128" defer></script>
+</body>
+</html>

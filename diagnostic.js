@@ -264,6 +264,7 @@ function initQuiz() {
     next.textContent = 'Envoi…';
     try {
       await sendLead(payload);
+      // Prospect (Lead) : uniquement quand n8n a bien reçu le lead. Aucune donnée personnelle.
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'quiz_envoye',
@@ -314,6 +315,14 @@ function initModes() {
     const url = new URL(CONFIG.BOOKING_URL);
     url.searchParams.set('hide_gdpr_banner', '1');
     link.href = url.toString();
+    // Calendly s'ouvre en fenêtre par-dessus le site : on sait ainsi quand le RDV est confirmé.
+    // Si le script Calendly ne charge pas, le lien s'ouvre dans un nouvel onglet comme avant.
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      loadCalendly()
+        .then(() => window.Calendly.initPopupWidget({ url: link.href }))
+        .catch(() => window.open(link.href, '_blank', 'noopener'));
+    });
   });
 
   const select = (mode) => {
@@ -344,3 +353,32 @@ function initModes() {
 
 initQuiz();
 initModes();
+
+// ---------- Prise de RDV (Schedule) ----------
+// Charge le widget Calendly à la demande (au premier clic), une seule fois.
+let calendlyLoading = null;
+function loadCalendly() {
+  if (window.Calendly) return Promise.resolve();
+  if (calendlyLoading) return calendlyLoading;
+  calendlyLoading = new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://assets.calendly.com/assets/external/widget.css';
+    document.head.appendChild(css);
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    script.onload = () => (window.Calendly ? resolve() : reject(new Error('Calendly indisponible')));
+    script.onerror = () => { calendlyLoading = null; reject(new Error('Calendly indisponible')); };
+    document.head.appendChild(script);
+  });
+  return calendlyLoading;
+}
+
+// Calendly prévient la page quand le RDV est confirmé. On ne transmet aucune donnée de l'invité.
+window.addEventListener('message', (event) => {
+  if (event.origin !== 'https://calendly.com') return;
+  if (!event.data || event.data.event !== 'calendly.event_scheduled') return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'rdv_pris', lead_source: 'calendly' });
+});
