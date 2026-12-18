@@ -31,6 +31,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
+  <script async src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"></script>
   <title>Diagnostic d'optimisation &amp; de croissance | Hidden Agency</title>
   <meta name="description" content="Être trouvé, convaincre, remplir l'agenda, sortir de l'opérationnel : le diagnostic gratuit Hidden Agency révèle à quel palier tu bloques et comment passer au suivant.">
   <link rel="canonical" href="https://hiddenagency.fr/">
@@ -52,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261218">
+  <link rel="stylesheet" href="styles.css?v=20261218b">
   <link rel="stylesheet" href="consent.css?v=20261128">
   <script>document.documentElement.classList.add('js')</script>
 
@@ -496,13 +497,18 @@
       </div>
     </section>
 
-    <!-- AVIS TRUSTPILOT : lien vers les vrais avis (pas de note recopiée ici, elle change) -->
+    <!-- AVIS TRUSTPILOT : widget officiel (note et étoiles à jour automatiquement) + lien -->
     <aside class="trust-band" aria-label="Avis clients">
-      <a class="trust-pill" href="https://fr.trustpilot.com/review/hiddenagency.fr" target="_blank" rel="noopener">
+      <div class="trust-card">
         <span class="trust-star" aria-hidden="true"></span>
-        <span class="trust-text"><strong>Avis clients</strong> Lire nos avis sur Trustpilot</span>
-        <span class="trust-arrow" aria-hidden="true">→</span>
-      </a>
+        <div class="trust-body">
+          <strong class="trust-title">Avis clients</strong>
+          <div class="trustpilot-widget" data-locale="fr-FR" data-template-id="5419b6ffb0d04a076446a9af" data-businessunit-id="6aebd8f36c0eb68ba5bb79e2" data-style-height="20px" data-style-width="100%" data-theme="dark">
+            <a href="https://fr.trustpilot.com/review/hiddenagency.fr" target="_blank" rel="noopener">Voir notre note sur Trustpilot</a>
+          </div>
+        </div>
+        <a class="trust-link" href="https://fr.trustpilot.com/review/hiddenagency.fr" target="_blank" rel="noopener">Lire les avis <span aria-hidden="true">→</span></a>
+      </div>
     </aside>
 
     <!-- TEMOIGNAGES VIDEO -->
