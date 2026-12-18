@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261108">
+  <link rel="stylesheet" href="styles.css?v=20261218">
   <link rel="stylesheet" href="consent.css?v=20261128">
   <script>document.documentElement.classList.add('js')</script>
 
@@ -496,9 +496,13 @@
       </div>
     </section>
 
-    <!-- AVIS TRUSTPILOT : retirer hidden dès les premiers vrais avis -->
-    <aside class="trust-band" aria-label="Avis clients" hidden>
-      <a href="https://fr.trustpilot.com/review/hiddenagency.fr" target="_blank" rel="noopener">Lire nos avis sur Trustpilot <span aria-hidden="true">→</span></a>
+    <!-- AVIS TRUSTPILOT : lien vers les vrais avis (pas de note recopiée ici, elle change) -->
+    <aside class="trust-band" aria-label="Avis clients">
+      <a class="trust-pill" href="https://fr.trustpilot.com/review/hiddenagency.fr" target="_blank" rel="noopener">
+        <span class="trust-star" aria-hidden="true"></span>
+        <span class="trust-text"><strong>Avis clients</strong> Lire nos avis sur Trustpilot</span>
+        <span class="trust-arrow" aria-hidden="true">→</span>
+      </a>
     </aside>
 
     <!-- TEMOIGNAGES VIDEO -->

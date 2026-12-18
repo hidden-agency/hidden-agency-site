@@ -390,9 +390,15 @@ p { margin: 0; }
 .stars i { width: 11px; height: 11px; background: var(--gold); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 
 /* lien avis trustpilot */
-.trust-band { padding: 22px var(--gutter); border-block: 1px solid var(--line); background: var(--ink-2); text-align: center; }
-.trust-band a { font-family: var(--f-display); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: color .3s var(--ease); }
-.trust-band a:hover, .trust-band a:focus-visible { color: var(--gold-hi); }
+.trust-band { display: flex; justify-content: center; padding: 28px var(--gutter); }
+.trust-pill { display: inline-flex; align-items: center; gap: 16px; padding: 14px 22px 14px 16px; border-radius: 999px; background: var(--card); box-shadow: var(--card-ring); color: var(--text); text-decoration: none; transition: box-shadow .4s var(--ease), transform .4s var(--ease); }
+.trust-pill:hover, .trust-pill:focus-visible { box-shadow: 0 0 0 1px var(--line-strong) inset, 0 0 50px -16px rgba(212, 175, 106, .5); transform: translateY(-2px); }
+.trust-star { flex: none; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #F1D9A0, #D4AF6A 60%, #8C6B2E); position: relative; }
+.trust-star::after { content: ""; position: absolute; inset: 9px; background: #120E06; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.trust-text { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+.trust-text strong { font-family: var(--f-display); font-weight: 600; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); }
+.trust-arrow { color: var(--gold); transition: transform .4s var(--ease); }
+.trust-pill:hover .trust-arrow { transform: translateX(4px); }
 
 /* faq */
 .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(40px, 6vw, 96px); }
